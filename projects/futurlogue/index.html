@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Futurlogue — Chun Ki (Kim) Chuang</title>
+<meta name="description" content="Case study: Futurlogue, a multilingual Cantonese, Mandarin, and English spoken-roleplay assessment platform combining XML dialogue state machines, low-latency LLM-to-TTS streaming, synthetic student simulation, and isolated rubric scoring." />
+<meta name="author" content="Chun Ki Chuang" />
+<link rel="canonical" href="https://chunkichuang.github.io/projects/futurlogue/" />
+<meta property="og:site_name" content="Chun Ki (Kim) Chuang" />
+<meta property="og:title" content="Futurlogue — Chun Ki (Kim) Chuang" />
+<meta property="og:description" content="Case study: Futurlogue, a multilingual Cantonese, Mandarin, and English spoken-roleplay assessment platform combining XML dialogue state machines, low-latency LLM-to-TTS streaming, synthetic student simulation, and isolated rubric scoring." />
+<meta property="og:url" content="https://chunkichuang.github.io/projects/futurlogue/" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <a class="masthead__name" href="/">Chun Ki (Kim) Chuang</a>
+  <nav class="masthead__nav">
+    <a href="/#about">About</a>
+    <a href="/publications/">Research</a>
+    <a href="/projects/">Systems</a>
+    <a href="/cv.pdf">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="case">
+
+  <p class="case__eyebrow">System &middot; 01</p>
+  <h1 class="case__title">Futurlogue</h1>
+  <div class="case__byline">
+    <span>Research Engineer</span>
+    <span>KindKernel Ltd.</span>
+    <span>Jun 2025 &ndash; Mar 2026</span>
+    <span>Proprietary</span>
+  </div>
+
+  <section class="case__block">
+    <p>Futurlogue evaluates primary students across six 21st-century and social-emotional constructs (problem solving, creative innovation, communication, empathy, ethical literacy, and Chinese cultural values) through interactive spoken roleplay scenarios in Cantonese, Mandarin, and English (18 scenarios across 39 localized XML variants). Rather than relying on single-turn oral prompts, an XML-driven finite-state machine conducts multi-turn voice dialogues with hidden turn-level evaluation and adaptive in-character nudges, while decoupled post-session LLM rubric pipelines generate structured 1&ndash;5 evidence reports for teachers.</p>
+  </section>
+
+  <section class="case__block">
+    <h2 class="case__h">Pipeline</h2>
+    <div class="pipeline">
+      <div class="pipeline__step"><b>Multilingual ASR</b><small>Cantonese &middot; Mandarin &middot; English</small></div>
+      <div class="pipeline__step"><b>Dialogue FSM</b><small>Eval1 &rarr; Nudge &rarr; Eval2 + monitor</small></div>
+      <div class="pipeline__step"><b>Streaming &amp; TTS</b><small>hedged LLMs + clause synthesis</small></div>
+      <div class="pipeline__step"><b>Isolated rubric audit</b><small>post-session 1&ndash;5 JSON report</small></div>
+    </div>
+    <p class="pipeline__cap">Live turn loop (steps 1&ndash;3) streams hedged LLM clauses into TTS alongside asynchronous off-topic/role-hijack monitoring, decoupled from post-playthrough, single-transcript analytic rubric scoring (step 4).</p>
+  </section>
+
+  <section class="case__block">
+    <h2 class="case__h">Architecture &amp; Contributions</h2>
+    <ul>
+      <li>Engineered low-latency multilingual turn orchestration across Cantonese, Mandarin, and English&mdash;combining provider-hedged LLM streaming (<code>MultiOpenAILlmClient</code> first-8-token race), spaCy clause-boundary chunking (<code>get_safe_sentences</code>) for immediate TTS flushing, asynchronous guardrail monitoring (<code>DetectSkip</code> / <code>DetectCharChange</code>), and register-separated colloquial Cantonese (口語 vs. 書面語) localization.</li>
+      <li>Built a Python pedagogical script-to-FSM compiler (<code>script_to_prompt.py</code>) translating structured <code>.storytemplate</code> specs into branching XML dialogue state machines (<code>PASS</code>/<code>NEEDS_NUDGE</code>/<code>FAIL</code>, dynamic in-character guiding questions, and 6-state iterative example-elicitation loops) across 18 roleplay scenarios.</li>
+      <li>Built a persona-stratified synthetic playthrough simulator (<code>generate_transcript.py</code>) generating test batches across six cognitive and behavioral student profiles (high-achieving, creative, rebellious, average, severely struggling, confident-but-flawed) conditioned on XML scripts and Python state processors to stress-test dialogue branching and rubric edge cases.</li>
+      <li>Implemented two-step evidence-grounded post-session LLM rubric scoring (extracting verbatim quotes, preliminary ratings, confidence tags, and overall 1&ndash;5 construct scores) and enforced strict single-transcript prompt isolation during offline batch evaluation after uncovering cross-response score drift&mdash;directly motivating a <a href="/publications/#peer-context">counterfactual audit of cross-response context bias</a>.</li>
+    </ul>
+  </section>
+
+  <section class="case__block">
+    <h2 class="case__h">Stack</h2>
+    <ul class="stack">
+      <li>Python</li>
+      <li>Flask-SocketIO &amp; Next.js</li>
+      <li>XML Dialogue FSM</li>
+      <li>Hedged LLM &amp; TTS Streaming</li>
+      <li>Synthetic Persona Simulation</li>
+      <li>Context-Isolated Rubric Scoring</li>
+    </ul>
+  </section>
+
+</main>
+
+<nav class="pagenav" aria-label="Case study navigation">
+  <a class="prev" href="/projects/">&uarr; Index<b>All systems</b></a>
+  <a class="next" href="/projects/multimodal-qg/">Next &#9655;<b>CLIL Assessment Toolkit</b></a>
+</nav>
+
+<footer id="contact" class="colophon">
+  <p class="colophon__copy">&copy; 2026 Chun Ki Chuang &middot; <a href="mailto:kimcck@connect.hku.hk">kimcck@connect.hku.hk</a></p>
+  <nav class="colophon__links" aria-label="Profile links">
+    <a href="/cv.pdf">CV</a> &middot;
+    <a href="https://scholar.google.com/citations?user=XaIp2eMAAAAJ&amp;hl=en">Scholar</a> &middot;
+    <a href="https://orcid.org/0009-0008-6621-2926">ORCID</a> &middot;
+    <a href="https://github.com/chunkichuang">GitHub</a>
+  </nav>
+  <p class="colophon__note">Last updated November 2026</p>
+</footer>
+
+</body>
+</html>
