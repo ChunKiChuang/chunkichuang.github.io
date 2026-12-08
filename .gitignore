@@ -1,0 +1,16 @@
+.DS_Store
+**/._*
+Thumbs.db
+
+# Private portal CV & build sources (contains double-blind review titles — never publish publicly)
+CV_Portal.pdf
+CV_Web_Public.pdf
+cv-build/
+.antigravity/
+.agent/
+
+# Local manuscript PDFs (active double-blind submissions & author copies — never publish)
+facct.pdf
+aaai.pdf
+ijaied.pdf
+AIED paper.pdf
