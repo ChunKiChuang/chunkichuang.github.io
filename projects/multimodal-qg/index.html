@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CLIL Assessment Toolkit — Chun Ki (Kim) Chuang</title>
+<meta name="description" content="Case study: CLIL Assessment Toolkit, a curriculum-aligned multimodal LLM platform deployed with 15 secondary teachers across five Hong Kong schools." />
+<meta name="author" content="Chun Ki Chuang" />
+<link rel="canonical" href="https://chunkichuang.github.io/projects/multimodal-qg/" />
+<meta property="og:site_name" content="Chun Ki (Kim) Chuang" />
+<meta property="og:title" content="CLIL Assessment Toolkit — Chun Ki (Kim) Chuang" />
+<meta property="og:description" content="Case study: CLIL Assessment Toolkit, a curriculum-aligned multimodal LLM platform deployed with 15 secondary teachers across five Hong Kong schools." />
+<meta property="og:url" content="https://chunkichuang.github.io/projects/multimodal-qg/" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <a class="masthead__name" href="/">Chun Ki (Kim) Chuang</a>
+  <nav class="masthead__nav">
+    <a href="/#about">About</a>
+    <a href="/publications/">Research</a>
+    <a href="/projects/">Systems</a>
+    <a href="/cv.pdf">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="case">
+
+  <p class="case__eyebrow">System &middot; 01</p>
+  <h1 class="case__title">CLIL Assessment Toolkit</h1>
+  <div class="case__byline">
+    <span>MPhil Thesis</span>
+    <span>HKU Faculty of Education</span>
+    <span>2025 &ndash; Present</span>
+    <span>15 Teachers &middot; 5 Schools</span>
+  </div>
+
+  <section class="case__block">
+    <p>Secondary teachers in Content and Language Integrated Learning (CLIL) classrooms must calibrate subject-matter difficulty alongside second-language linguistic load across text, tables, and scientific diagrams. Grounded in an empirical taxonomy built from coding 956 HKDSE Biology and Geography items (2018&ndash;2023; with Prof. Yuen Yi Lo), this platform generates HKEAA-aligned single questions and full examination papers with paired visuals and analytic marking schemes, while logging how teachers inspect, edit, and scaffold generated items.</p>
+  </section>
+
+  <section class="case__block">
+    <h2 class="case__h">Architecture &amp; Deployment</h2>
+    <ul>
+      <li>Engineered the end-to-end web application in Next.js and TypeScript with automated behavioral interaction logging, deployed on Railway.</li>
+      <li>Built a curriculum-constrained multimodal generation pipeline producing tagged stems, scientific diagrams/tables, and point-allocated marking schemes with accepted alternative phrasing.</li>
+      <li>Operationalized cognitive-demand, linguistic-complexity, and visual-representation tags from our 956-item HKDSE Biology and Geography corpus analysis.</li>
+      <li>Deployed in a study with 15 in-service secondary teachers across five Hong Kong schools, supporting editable Word, print-ready PDF, and structured JSON export.</li>
+    </ul>
+  </section>
+
+  <section class="case__block">
+    <h2 class="case__h">Interface</h2>
+    <div class="shots">
+
+      <figure class="shot">
+        <a href="/assets/qg-01.png" target="_blank" rel="noopener">
+          <img src="/assets/qg-01.png" alt="Generator landing page showing Single Question and Exam Paper modes for HKDSE Biology and Geography" />
+        </a>
+        <figcaption class="shot__cap">Figure 1. Single-item and full-paper generation modes aligned to HKEAA Biology and Geography specifications.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a href="/assets/qg-02.png" target="_blank" rel="noopener">
+          <img src="/assets/qg-02.png" alt="Generated Biology multiple-choice item with an annotated mitochondrial membrane diagram and cognitive and linguistic demand tags" />
+        </a>
+        <figcaption class="shot__cap">Figure 2. Generated item tagged by cognitive and linguistic demand against the CLIL taxonomy, paired with a synthesized scientific diagram.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a href="/assets/qg-03.png" target="_blank" rel="noopener">
+          <img src="/assets/qg-03.png" alt="Analytic marking scheme showing point allocation, keyword chips, accepted alternative phrasing, Word/PDF/JSON export controls, and a composite figure comparing well-drained and waterlogged plants above a 48-hour experimental data table" />
+        </a>
+        <figcaption class="shot__cap">Figure 3. Analytic marking scheme with accepted alternatives, Word/PDF/JSON export controls, and a composite plant-comparison diagram with an embedded 48-hour experimental data table.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <section class="case__block">
+    <h2 class="case__h">Stack</h2>
+    <ul class="stack">
+      <li>Next.js</li>
+      <li>TypeScript</li>
+      <li>React</li>
+      <li>Node.js</li>
+      <li>Multimodal LLM APIs</li>
+      <li>Behavioral Logging</li>
+      <li>Railway</li>
+    </ul>
+  </section>
+
+</main>
+
+<nav class="pagenav" aria-label="Case study navigation">
+  <a class="prev" href="/projects/">&uarr; Index<b>All systems</b></a>
+</nav>
+
+<footer id="contact" class="colophon">
+  <p class="colophon__copy">&copy; 2026 Chun Ki Chuang &middot; <a href="mailto:kimcck@connect.hku.hk">kimcck@connect.hku.hk</a></p>
+  <nav class="colophon__links" aria-label="Profile links">
+    <a href="/cv.pdf">CV</a> &middot;
+    <a href="https://scholar.google.com/citations?user=XaIp2eMAAAAJ&amp;hl=en">Scholar</a> &middot;
+    <a href="https://orcid.org/0009-0008-6621-2926">ORCID</a> &middot;
+    <a href="https://github.com/chunkichuang">GitHub</a>
+  </nav>
+  <p class="colophon__note">Last updated December 2026</p>
+</footer>
+
+</body>
+</html>
